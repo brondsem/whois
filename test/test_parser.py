@@ -34,7 +34,13 @@ class TestParser(unittest.TestCase):
         self.assertEqual(expires, "2018-02-21")
 
     def test_cast_date(self):
-        dates = ["14-apr-2008", "2008-04-14"]
+        dates = [
+            "14-apr-2008",
+            "2008-04-14",
+            "2008-04-14 11:32:53 UTC",
+            "2008-04-14T11:32:53UTC",
+            "2008-04-14T11:32:53EEST",
+        ]
         for d in dates:
             r = cast_date(d).strftime("%Y-%m-%d")
             self.assertEqual(r, "2008-04-14")
